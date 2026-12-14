@@ -202,8 +202,10 @@ const FIX500 = [
   [/Mysterious_Traveler_-_New_Years/, 'The Mysterious Traveler', 'New Year’s Nightmare'],
   [/Melody_Ranch_-_Christmas/, 'Melody Ranch', 'Christmas Show, with Gene Autry'],
   [/Duffys_Tavern_Monty_Woolley/, 'Duffy’s Tavern', 'Christmas Program, with Monty Woolley'],
+  [/1st_CBS_show/, 'The Jack Benny Program', 'The First Show on CBS (January 2, 1949)'],
   [/Amos_n_Andy/, 'The Amos ’n’ Andy Show', null],
   [/Andrews_Sisters_Show_-_1st_Show/, 'The Andrews Sisters Show', 'New Year’s Eve, with Bing Crosby'],
+  [/Christmas_Sing_With_Bing/, 'Bing Crosby', 'A Christmas Sing with Bing'],
   [/Christmas_Show_From_San_Francisco/, 'The Bob Hope Show', 'Christmas Show from San Francisco'],
   [/Santa_Will_Not_Ride_Tonight/, 'The Fred Allen Show', 'Santa Will Not Ride Tonight, with Jack Benny'],
   [/Santa_Claus_Sits_Down/, 'The Fred Allen Show', 'Santa Claus Sits Down, with Risë Stevens'],
@@ -217,7 +219,6 @@ const FIX500 = [
   [/Christmas_Seals_-_Fibber/, 'Fibber McGee and Molly', 'Christmas Seals'],
   [/A_Christmas_For_Eve/, 'Special Broadcast', 'A Christmas for Eve, with Laraine Day'],
   [/Exploring_The_Unknown_-_Chuckle/, 'Exploring the Unknown', 'Chuckle Charlie and the Christmas Cloud'],
-  [/Jack_Benny_Program_-_1st_CBS/, 'The Jack Benny Program', 'The First Show on CBS (January 2, 1949)'],
 ];
 function parse500(name) {
   const m = name.replace(/\.mp3$/i, '').match(/^(\d{4}|19xx)-(?:\d\d|xx)-(?:\d\d|xx)(?:_and_\d+)?_(?:([A-Z][A-Z0-9]{1,5})_)?(.+)$/);
@@ -265,6 +266,13 @@ OPTS.alice_in_wonderland_librivox.titles = ['Down the Rabbit-Hole', 'The Pool of
 
 OPTS.christmascarol_librivox.titles = ['Stave One: Marley’s Ghost', 'Stave Two: The First of the Three Spirits', 'Stave Three: The Second of the Three Spirits', 'Stave Four: The Last of the Spirits', 'Stave Five: The End of It'];
 OPTS.nightbeforechristmas_librivox.titles = ['’Twas the Night Before Christmas'];
+
+// Holiday lineups (and the printed Radio Guide) read better without archive notes in the titles.
+function tidySpecialTitle(t) {
+  return t.replace(/\s*\((?:\d\d-\d\d-\d\d|AFRS[^)]*|reused script)\)|\s+noise reduction$/gi, '')
+    .replace(/^Guests? [^-]+ - (.)/, (m, c) => c.toUpperCase()).replace(/Christmas Caro$/, 'Christmas Carol').replace(/\bChildrens\b/, 'Children’s')
+    .replace(/Off The Sicily Islands/i, 'off the Scilly Isles');
+}
 
 const SMALL = new Set(['a', 'an', 'and', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
 function tidyTitle(t) {
@@ -652,7 +660,7 @@ async function main() {
     const lineup = sp.serial ? pools.flat() : interleave(pools, sp.count || 12, true);
     if (lineup.length < (sp.once ? 1 : 3)) { console.warn(`  ! special ${sp.id}: only ${lineup.length} episodes found, skipped`); continue; }
     console.log(`★ ${sp.id.padEnd(18)} on ${sp.channel.padEnd(9)} ${String(lineup.length).padStart(2)} episodes, ${(lineup.reduce((n, e) => n + e.d, 0) / 3600).toFixed(1)} h`);
-    const out = { id: sp.id, title: sp.title, blurb: sp.blurb, channel: sp.channel, rule: sp.rule, episodes: lineup };
+    const out = { id: sp.id, title: sp.title, blurb: sp.blurb, channel: sp.channel, rule: sp.rule, episodes: lineup.map((e) => ({ ...e, t: tidySpecialTitle(e.t) })) };
     if (sp.once) out.once = true;
     if (sp.serial) {                                                     // spread the chapters, in order, over the nights of the range
       const [m1, d1] = sp.rule.from.split('-').map(Number), [m2, d2] = sp.rule.to.split('-').map(Number);

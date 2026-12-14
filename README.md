@@ -110,6 +110,8 @@ recordings from the Internet Archive's *500 OTR Christmas Shows* and *Christmas 
 (`from: '12-31', to: '01-01'`), take a nightly slot (`daily: { from: '18:00', to: '19:00' }`), play once (`once: true`) or be a
 serial spread over its nights in order (`serial: true`).
 
+**Holiday Radio Guide.** `docs/holiday/` is a printable magazine-style guide (served at `/holiday/`) with nightly listings from `listings.json`. Regenerate the listings with `node scripts/build-holiday-guide.cjs http://localhost:8099/` while `docs/` is being served locally, then re-save the PDF from `/holiday/?print`.
+
 **The midnight moment.** At midnight on New Year's Eve (each listener's own clock) `docs/newyear.js` dims every station for a
 ten-second countdown, three bells and a music-box *Auld Lang Syne* (synthesized, no recording), then brings the programme back.
 With the radio off it is visual only. Try it any time with `?midnight=test` on the address.

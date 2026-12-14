@@ -271,6 +271,7 @@ body.hint-guide .mag-hint { opacity: .95; }
 .specials[hidden] { display: none; }
 .specials h3 { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); margin: 0; padding: 0 12px; background: #efe3c5; font: 700 14px 'Special Elite', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
 .spgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 4px 16px; }
+.specials .holiday-guide { display: block; text-align: center; margin: 2px 0 10px; font: 700 15px 'Special Elite', monospace; color: var(--red); letter-spacing: .04em; }
 .sp { cursor: pointer; padding: 6px 8px; border-radius: 2px; }
 .sp:hover { background: rgba(155, 29, 29, .1); }
 .sp:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }

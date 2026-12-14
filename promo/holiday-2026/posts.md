@@ -31,6 +31,20 @@ All times are the listener's own local time. The site does that automatically.
 
 ---
 
+## 1b. The Radio Guide: Tuesday, Dec 15 (feed carousel)
+
+Images: `08-radio-guide-cover-4x5.png`, then `09-cinnamon-bear-calendar-4x5.png`.
+
+> Hot off the press: the Yesterdial Holiday Radio Guide. 📻 Every evening's listings, Dec 14 through New Year's Day, the Cinnamon Bear chapter calendar, and our picks of the season. Read it online or print it out like it's 1940.
+>
+> yesterdial.com/holiday
+
+**X / Bluesky:** The Yesterdial Holiday Radio Guide is out: nightly listings for all 15 stations, Dec 14 – Jan 1, plus a printable PDF. yesterdial.com/holiday
+
+**Alt text (08):** A vintage magazine cover reading "Radio Guide: Christmas & New Year's on all fifteen stations", with a photo of a wooden radio and headlines for The Cinnamon Bear, A Christmas Carol and Midnight on Every Station.
+
+**Alt text (09):** A calendar of The Cinnamon Bear's 26 chapters, two or three each night from Dec 14 to Dec 25, above a table of holiday specials by station.
+
 ## 2. The Cinnamon Bear: Monday, Dec 14 (Story), repost any evening
 
 **Image:** `02-cinnamon-bear-1x1.png` (feed) or as a Story with a link sticker

@@ -101,9 +101,13 @@ function specialAt(i, t) {
   }
   return null;
 }
-function nextSpecialStart(i, t) {
+// the next start of a special on station i (only those listed before `upTo`, which outrank it)
+function nextSpecialStart(i, t, upTo = null) {
   let best = Infinity;
-  for (const s of state.specialsByCh[i] || []) for (const w of windowsFor(s, t)) if (w[0] > t && w[0] < best) best = w[0];
+  for (const s of state.specialsByCh[i] || []) {
+    if (s === upTo) break;
+    for (const w of windowsFor(s, t)) if (w[0] > t && w[0] < best) best = w[0];
+  }
   return best;
 }
 
@@ -118,7 +122,7 @@ function scheduleAt(i, t) {
       const e = list[k];
       if (pos < acc + e.d) {
         const off = pos - acc, start = t - off * 1000;
-        return { idx: k, ep: e, offset: off, start, end: Math.min(start + e.d * 1000, w[1], nextSpecialStart(i, t)), special: s, list };
+        return { idx: k, ep: e, offset: off, start, end: Math.min(start + e.d * 1000, w[1], nextSpecialStart(i, t, s)), special: s, list };
       }
       acc += e.d;
     }
@@ -752,6 +756,12 @@ function renderSpecials() {
   const list = upcomingSpecials(Date.now());
   box.hidden = !list.length;
   box.replaceChildren(el('h3', null, '★ Special Broadcasts'));
+  const d = new Date();
+  if ((d.getMonth() === 11 && d.getDate() >= 10) || (d.getMonth() === 0 && d.getDate() === 1)) {   // the printed holiday Radio Guide
+    const a = el('a', 'holiday-guide', 'Read the Holiday Radio Guide: every evening’s listings →');
+    a.href = 'holiday/'; a.target = '_blank'; a.rel = 'noopener';
+    box.append(a);
+  }
   const grid = el('div', 'spgrid');
   for (const g of list) {
     const d = el('div', 'sp' + (g.active ? ' on' : ''));

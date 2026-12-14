@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Radio Guide | Yesterdial</title>
+<meta name="description" content="The Yesterdial Radio Guide, Holiday Number: evening listings for every station from December 14 to New Year's Day. The Cinnamon Bear, Christmas Eve Radio Theater, and a midnight countdown on New Year's Eve.">
+<meta name="theme-color" content="#1a110b">
+<link rel="canonical" href="https://yesterdial.com/holiday/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yesterdial">
+<meta property="og:title" content="The Yesterdial Radio Guide: Holiday Number">
+<meta property="og:description" content="Evening listings for every station, December 14 to New Year's Day: The Cinnamon Bear, Christmas Eve Radio Theater and a midnight countdown.">
+<meta property="og:url" content="https://yesterdial.com/holiday/">
+<meta property="og:image" content="https://yesterdial.com/holiday/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #f3e8cf; --paper2: #eadcbc; --ink: #2a1b10; --red: #a61e1e; --rule: rgba(42, 27, 16, .35); --brass: #c9a45c; }
+* { box-sizing: border-box; }
+html { background: #1a110b; }
+body { margin: 0; color: var(--ink); font: 17px/1.45 'Old Standard TT', Georgia, serif; background: radial-gradient(ellipse at 50% 0, #3b2616, #1a110b 70%); padding: 18px 16px 40px; }
+a { color: var(--red); }
+.top { max-width: 980px; margin: 0 auto 12px; display: flex; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; }
+.top a + a { margin-left: 14px; }
+.top a { color: #f4e7c3; font: 14px 'Special Elite', monospace; letter-spacing: .06em; }
+.mag { max-width: 980px; margin: 0 auto; background: var(--paper); background-image: radial-gradient(rgba(120, 80, 30, .07) 1px, transparent 1px); background-size: 4px 4px;
+  box-shadow: 0 20px 60px #000b; border-radius: 4px; }
+.page { padding: 34px 40px 30px; border-bottom: 3px double var(--rule); }
+.page:last-child { border-bottom: 0; }
+
+/* masthead / cover */
+.mast { text-align: center; border-bottom: 4px double var(--ink); padding-bottom: 10px; }
+.mast .dateline { display: flex; justify-content: space-between; font: 13px 'Special Elite', monospace; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+.mast h1 { margin: 8px 0 0; font: 400 clamp(44px, 10vw, 104px)/1 'Limelight', serif; color: var(--red); letter-spacing: .04em; text-shadow: 3px 3px 0 rgba(42, 27, 16, .15); }
+.mast .num { font: italic 22px 'Old Standard TT', serif; margin-top: 2px; }
+.cover { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; margin-top: 20px; align-items: start; }
+.cover figure { margin: 0; border: 6px solid #fff8e6; outline: 1px solid var(--rule); box-shadow: 0 8px 18px rgba(0, 0, 0, .25); transform: rotate(-1deg); }
+.cover figure img { display: block; width: 100%; height: auto; }
+.cover figcaption { font: italic 13px 'Old Standard TT', serif; padding: 6px 8px; background: #fff8e6; }
+.heads h2 { font: 400 30px/1.05 'Limelight', serif; color: var(--red); margin: 0 0 4px; }
+.heads p { margin: 0 0 16px; }
+.heads .kick { font: 13px 'Special Elite', monospace; letter-spacing: .14em; text-transform: uppercase; margin: 0; color: #6b4a22; }
+.heads hr { border: 0; border-top: 1px solid var(--rule); margin: 0 0 14px; }
+.price { margin-top: 10px; display: inline-block; border: 2px solid var(--ink); padding: 4px 10px; font: 14px 'Special Elite', monospace; transform: rotate(-3deg); }
+
+/* section heads */
+.sec { text-align: center; margin: 0 0 18px; }
+.sec h2 { margin: 0; font: 400 clamp(30px, 6vw, 46px)/1.05 'Limelight', serif; color: var(--red); }
+.sec p { margin: 6px 0 0; font-style: italic; }
+.rule { border: 0; border-top: 1px solid var(--ink); margin: 18px 0; }
+
+/* features */
+.features { columns: 2 300px; column-gap: 34px; column-rule: 1px solid var(--rule); }
+.feat { break-inside: avoid; margin: 0 0 18px; }
+.feat h3 { margin: 0; font: 700 21px/1.2 'Old Standard TT', serif; }
+.feat .when { font: 13px 'Special Elite', monospace; letter-spacing: .08em; color: var(--red); text-transform: uppercase; }
+.feat p { margin: 4px 0 0; }
+.feat a.tune { font: 13px 'Special Elite', monospace; }
+
+/* the cinnamon bear calendar */
+.bear { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.night { border: 1px solid var(--rule); padding: 8px 10px; background: rgba(255, 248, 230, .55); }
+.night b { display: block; font: 13px 'Special Elite', monospace; letter-spacing: .08em; color: var(--red); text-transform: uppercase; }
+.night span { display: block; font-size: 15px; line-height: 1.3; }
+
+/* specials at a glance */
+table.glance { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.glance th, .glance td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.glance th { font: 12.5px 'Special Elite', monospace; letter-spacing: .1em; text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+.glance td:first-child { white-space: nowrap; font: 13.5px 'Special Elite', monospace; }
+
+/* evening listings */
+.days { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 18px; }
+.days button { font: 13px 'Special Elite', monospace; color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: 6px 9px; cursor: pointer; border-radius: 3px; }
+.days button[aria-pressed="true"] { background: var(--red); color: #fff8e6; border-color: var(--red); }
+.days button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.dayhead { text-align: center; margin-bottom: 14px; }
+.dayhead h3 { margin: 0; font: 400 30px 'Limelight', serif; }
+.dayhead p { margin: 2px 0 0; font-style: italic; }
+.listings { columns: 2 330px; column-gap: 30px; column-rule: 1px solid var(--rule); }
+.st { break-inside: avoid-column; margin: 0 0 18px; }
+.st h4 { margin: 0; font: 700 17px 'Old Standard TT', serif; text-transform: uppercase; letter-spacing: .06em; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.st h4 small { font: 12px 'Special Elite', monospace; letter-spacing: .04em; text-transform: none; }
+.st .spt { font: italic 14px 'Old Standard TT', serif; color: var(--red); margin: 2px 0 4px; }
+.row { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; line-height: 1.3; }
+.row .t { font: 13.5px 'Special Elite', monospace; padding-top: 1px; }
+.row .p b { font-weight: 700; }
+.row.pick { background: rgba(166, 30, 30, .07); }
+.row.pick .p::before { content: '★ '; color: var(--red); }
+.st a.tune { font: 12px 'Special Elite', monospace; display: inline-block; margin-top: 4px; }
+.midnight { text-align: center; border: 3px double var(--red); padding: 14px; margin: 6px 0 18px; break-inside: avoid; }
+.midnight b { font: 400 26px 'Limelight', serif; color: var(--red); display: block; }
+.note { font-size: 14px; font-style: italic; text-align: center; margin: 0 0 14px; }
+.foot { font-size: 14px; text-align: center; }
+.foot p { margin: 4px 0; }
+.print-only { display: none; }
+
+@media (max-width: 680px) {
+  .page { padding: 24px 18px; }
+  .cover { grid-template-columns: 1fr; }
+  .mast .dateline { flex-direction: column; gap: 2px; align-items: center; }
+}
+
+/* printing / PDF: cover, features, the bear, the at-a-glance table, then the key nights */
+@page { size: letter; margin: 0.45in; }
+@media print {
+  html, body { background: #fff; padding: 0; }
+  body { font-size: 11.5pt; }
+  .top, .days, .screen-only { display: none !important; }
+  .mag { box-shadow: none; max-width: none; background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { break-after: page; border: 0; padding: 14px 18px; }
+  .page.foot, #listings { break-after: auto; }
+  .print-only { display: block; }
+  .cover figure { transform: none; }
+  .features { columns: 2; font-size: 10.5pt; }
+  .feat { margin-bottom: 10px; }
+  .feat a.tune, .st a.tune { display: none; }
+  .bear { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .night span { font-size: 9.5pt; }
+  table.glance { font-size: 9pt; }
+  .glance th, .glance td { padding: 2px 6px; }
+  #bear .note, .page.foot { display: none; }
+  .night { padding: 5px 7px; }
+  .rule { margin: 10px 0; }
+  .sec { margin-bottom: 10px; }
+  .listings { columns: 3; column-gap: 16px; }
+  .dayhead h3 { font-size: 22pt; }
+  .st { margin-bottom: 8px; }
+  .st h4 { font-size: 9.5pt; }
+  .st .spt { font-size: 8.5pt; margin: 1px 0 2px; }
+  .row { grid-template-columns: 30px 1fr; gap: 4px; font-size: 7.8pt; line-height: 1.15; padding: 0.5px 0; }
+  .row .t { font-size: 7.5pt; }
+  .midnight { padding: 8px; }
+  .midnight b { font-size: 16pt; }
+}
+</style>
+</head>
+<body>
+<div class="top"><a href="../">&larr; Back to the radio</a><a href="?print=dialog" id="printLink">Print or save as PDF</a> <a href="yesterdial-holiday-radio-guide.pdf">Download the PDF</a></div>
+
+<article class="mag">
+  <!-- cover -->
+  <section class="page" id="cover">
+    <header class="mast">
+      <div class="dateline"><span>Yesterdial · yesterdial.com</span><span>December 14 to January 1</span><span>Holiday Number</span></div>
+      <h1>RADIO GUIDE</h1>
+      <p class="num">Christmas &amp; New Year’s on all fifteen stations</p>
+    </header>
+    <div class="cover">
+      <figure><img src="cover.jpg" alt="The Yesterdial radio on a sideboard under Christmas lights, tuned to Glenn Miller’s 1943 Christmas program." width="1200" height="1000">
+        <figcaption>The living-room radio, dressed for the season.</figcaption></figure>
+      <div class="heads">
+        <p class="kick">Every evening at 6</p><h2>The Cinnamon Bear Returns!</h2><p>The 1937 Christmas serial, all 26 chapters in order, ending Christmas night.</p><hr>
+        <p class="kick">Christmas Eve</p><h2>Welles &amp; Barrymore’s <i>A Christmas Carol</i></h2><p>Plus <i>It’s a Wonderful Life</i>, <i>Miracle on 34th Street</i> and <i>The Bishop’s Wife</i>.</p><hr>
+        <p class="kick">New Year’s Eve</p><h2>Midnight on Every Station</h2><p>A dance party all evening, then a countdown, bells and <i>Auld Lang Syne</i>.</p>
+        <span class="price">PRICE: FREE (5¢ in 1940)</span>
+        <p class="print-only" style="font-size:9pt;margin-top:14px"><b>Tune in at yesterdial.com.</b> Every programme streams from the Internet Archive (archive.org), including its <i>500 OTR Christmas Shows</i> collection. Times are your local time. Programmes run continuously, so times may drift by a minute or two.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- features -->
+  <section class="page" id="features">
+    <div class="sec"><h2>Pick of the Season</h2><p>All times are your own local time. Turn the dial at <a href="../">yesterdial.com</a>.</p></div>
+    <div class="features">
+      <div class="feat"><span class="when">Dec 14 – 25 · 6 pm · Bedtime Stories</span><h3>The Cinnamon Bear</h3>
+        <p>Judy and Jimmy Barton climb up to the attic for the silver star for their tree, and meet Paddy O’Cinnamon, a little stuffed bear who takes them to Maybe Land to find it. Children first heard it in 1937, a chapter a day until Christmas. Here it plays two or three chapters each evening, in order; see the calendar below.</p>
+        <a class="tune" href="../#bedtime">Tune in &rarr;</a></div>
+      <div class="feat"><span class="when">Dec 24 – 25 · all day · Radio Playhouse</span><h3>Christmas Eve Radio Theater</h3>
+        <p>The great Christmas broadcasts back to back: Orson Welles introduces Lionel Barrymore as Scrooge in <i>A Christmas Carol</i> (1939); James Stewart and Donna Reed in <i>It’s a Wonderful Life</i> (1947); <i>Miracle on 34th Street</i> with Edmund Gwenn (1948); Cary Grant in <i>The Bishop’s Wife</i>; Bing Crosby in <i>Holiday Inn</i>; Judy Garland in <i>The Wizard of Oz</i>; and Norman Corwin’s <i>The Plot to Overthrow Christmas</i>.</p>
+        <a class="tune" href="../#playhouse">Tune in &rarr;</a></div>
+      <div class="feat"><span class="when">Dec 24 · 8 pm · The Shadow Knows</span><h3>The Shadow’s Christmas Eve</h3>
+        <p>Who knows what evil lurks under the mistletoe? Three Christmas cases: “The Stockings Were Hung” (1939), “Joey’s Christmas Story” (1940) and “The Gift of Murder” (1947).</p>
+        <a class="tune" href="../#shadow">Tune in &rarr;</a></div>
+      <div class="feat"><span class="when">Dec 14 – 26 · Showtime Variety</span><h3>Christmas Music Hall</h3>
+        <p>Bing Crosby’s Kraft Music Hall Christmas shows, Glenn Miller’s 1943 AAF Christmas program, <i>Command Performance</i> for the troops, Gene Autry’s <i>Melody Ranch</i>, and Bob Hope at the front.</p>
+        <a class="tune" href="../#variety">Tune in &rarr;</a></div>
+      <div class="feat"><span class="when">Dec 14 – 26 · Chiller Hour</span><h3>Ghost Stories for Christmas</h3>
+        <p>The old custom of a ghost story on a winter’s night: <i>Lights Out</i>, <i>Escape</i>, <i>Dark Fantasy</i>, and Marley’s ghost three different ways.</p>
+        <a class="tune" href="../#chills">Tune in &rarr;</a></div>
+      <div class="feat"><span class="when">Dec 14 – 26 · Crime Beat</span><h3>A Merry Crime Beat</h3>
+        <p>Dragnet’s “The Big Little Jesus”, Johnny Dollar plays Santa Claus, the Saint meets nineteen Santas, and murder sends a Christmas card.</p>
+        <a class="tune" href="../#crime">Tune in &rarr;</a></div>
+      <div class="feat"><span class="when">Dec 14 – 26 · The Home Front</span><h3>Christmas on the Home Front</h3>
+        <p>President Roosevelt’s Christmas Eve fireside chat of 1943, the lighting of the White House tree in 1941, Bob Hope’s “Christmas Eve at the Front”, and the Christmas news of the war years.</p>
+        <a class="tune" href="../#history">Tune in &rarr;</a></div>
+      <div class="feat"><span class="when">Dec 27 – Jan 1 · The Home Front</span><h3>The Year in Review</h3>
+        <p>The networks look back, as listeners heard it: the year-end round-ups of 1937, 1939, 1944, 1945 and 1946, and the stories of 1948.</p>
+        <a class="tune" href="../#history">Tune in &rarr;</a></div>
+      <div class="feat"><span class="when">Dec 31 – Jan 1</span><h3>New Year’s Eve</h3>
+        <p>The Armed Forces Radio dance party and Fred Waring’s New Year’s Eve on Showtime Variety; Jack Benny says goodbye to 1941 on Laugh Parade; New Year’s mysteries on Mystery Theater; and at 11 pm, <i>The Shadow</i> in “The Man Who Murdered Time”.</p>
+        <a class="tune" href="../#variety">Tune in &rarr;</a></div>
+      <div class="feat"><span class="when">Midnight, Dec 31 · every station</span><h3>The Midnight Moment</h3>
+        <p>At the stroke of midnight on your own clock, every station on the dial dims for a ten-second countdown, three bells and a music-box <i>Auld Lang Syne</i>. Leave the radio on.</p></div>
+    </div>
+  </section>
+
+  <!-- cinnamon bear calendar + at a glance -->
+  <section class="page" id="bear">
+    <div class="sec"><h2>The Cinnamon Bear, Night by Night</h2><p>Bedtime Stories, every evening at 6:00. About fifteen minutes a chapter.</p></div>
+    <div class="bear" id="bearGrid"></div>
+    <hr class="rule">
+    <div class="sec"><h2>Specials at a Glance</h2></div>
+    <table class="glance">
+      <thead><tr><th>When</th><th>Special</th><th>Station</th></tr></thead>
+      <tbody>
+        <tr><td>Dec 14 – 26</td><td>Christmas on the Radio</td><td>Laugh Parade · Sitcom Row · Radio Playhouse · Mystery Theater · Western Trail</td></tr>
+        <tr><td>Dec 14 – 26</td><td>Christmas Music Hall</td><td>Showtime Variety</td></tr>
+        <tr><td>Dec 14 – 26</td><td>Ghost Stories for Christmas</td><td>Chiller Hour</td></tr>
+        <tr><td>Dec 14 – 26</td><td>A Merry Crime Beat</td><td>Crime Beat</td></tr>
+        <tr><td>Dec 14 – 26</td><td>Christmas on the Home Front</td><td>The Home Front</td></tr>
+        <tr><td>Dec 14 – 26</td><td>A Sherlock Holmes Christmas</td><td>Baker Street Radio</td></tr>
+        <tr><td>Dec 14 – 26</td><td>Christmas Bedtime Stories</td><td>Bedtime Stories</td></tr>
+        <tr><td>Dec 14 – 25, 6 pm</td><td>The Cinnamon Bear</td><td>Bedtime Stories</td></tr>
+        <tr><td>Dec 24 – 25</td><td>Christmas Eve Radio Theater</td><td>Radio Playhouse</td></tr>
+        <tr><td>Dec 24, 8 pm</td><td>The Shadow’s Christmas Eve</td><td>The Shadow Knows</td></tr>
+        <tr><td>Dec 27 – Jan 1</td><td>The Year in Review</td><td>The Home Front</td></tr>
+        <tr><td>Dec 31 – Jan 1</td><td>New Year’s Eve Dance Party</td><td>Showtime Variety</td></tr>
+        <tr><td>Dec 31 – Jan 1</td><td>New Year’s on the Radio</td><td>Laugh Parade · Sitcom Row</td></tr>
+        <tr><td>Dec 31 – Jan 1</td><td>New Year’s Eve Mysteries</td><td>Mystery Theater</td></tr>
+        <tr><td>Dec 31, 11 pm</td><td>The Shadow: “The Man Who Murdered Time”</td><td>The Shadow Knows</td></tr>
+        <tr><td>Dec 31, midnight</td><td>The Midnight Moment</td><td>Every station</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:12px">Stations not listed play their usual programmes, and the weekly specials (Sunday Night Suspense, Saturday Night Roundup and the rest) carry on around the holidays.</p>
+  </section>
+
+  <!-- evening listings -->
+  <section class="page" id="listings">
+    <div class="sec"><h2>Evening Listings</h2><p>Holiday programmes, 6 pm to midnight. Times are your local time, the same wherever you are. ★ marks our picks.</p></div>
+    <div class="days" id="days" role="group" aria-label="Choose a night"></div>
+    <div id="nights"><p class="note">Loading the listings…</p></div>
+  </section>
+
+  <section class="page foot">
+    <p><b>Yesterdial</b> is a free 1940s radio at <a href="../">yesterdial.com</a>. Every programme streams from the <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>, including its <i>500 OTR Christmas Shows</i> collection and the Old Time Radio Researchers’ series. If you enjoy it, please <a href="https://archive.org/donate" target="_blank" rel="noopener">support the Archive</a>.</p>
+    <p class="print-only">Listings are for 2026. Programmes run continuously, so times may drift by a minute or two.</p>
+  </section>
+</article>
+
+<script>
+(function () {
+  'use strict';
+  var PICKS = /cinnamon|christmas carol, with orson|wonderful life|miracle on 34th|bishop’s wife|holiday inn|plot to overthrow|big little jesus|man who murdered time|stockings were hung|glenn miller|sing with bing|fireside chat|white house christmas|radio dance party|christmas eve at the front|how i played santa|blue carbuncle|goodbye 19/i;
+  var KEY = ['2026-12-24', '2026-12-31'];   // the nights printed in the PDF
+  var print = /[?&]print\b/.test(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var dayName = function (iso, opts) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', opts); };
+  var clock = function (hm) { var p = hm.split(':').map(Number), h = p[0] % 12 || 12; return h + ':' + String(p[1]).padStart(2, '0'); };
+
+
+  fetch('listings.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+    // the Cinnamon Bear calendar
+    var bearGrid = $('#bearGrid'), first = new Date(2026, 11, 14);
+    d.bear.forEach(function (eps, k) {
+      var day = new Date(first.getFullYear(), first.getMonth(), first.getDate() + k);
+      var n = el('div', 'night');
+      n.append(el('b', null, day.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })));
+      eps.forEach(function (t) { n.append(el('span', null, t)); });
+      bearGrid.append(n);
+    });
+
+    // night-by-night listings
+    var nightsBox = $('#nights'), daysBox = $('#days');
+    nightsBox.replaceChildren();
+    function render(night) {
+      var wrap = el('div', 'night-block'); wrap.dataset.date = night.date;
+      var head = el('div', 'dayhead');
+      head.append(el('h3', null, dayName(night.date, { weekday: 'long', month: 'long', day: 'numeric' })));
+      var sub = { '2026-12-14': 'Opening night of the holiday season', '2026-12-24': 'Christmas Eve', '2026-12-25': 'Christmas Day', '2026-12-31': 'New Year’s Eve', '2027-01-01': 'New Year’s Day' }[night.date];
+      if (sub) head.append(el('p', null, sub));
+      wrap.append(head);
+      var list = el('div', 'listings');
+      night.stations.forEach(function (st) {
+        var box = el('div', 'st');
+        var h = el('h4', null, st.name); h.append(el('small', null, st.kc + ' kc')); box.append(h);
+        var titles = []; st.rows.forEach(function (r) { if (titles.indexOf(r.sp) < 0) titles.push(r.sp); });
+        box.append(el('div', 'spt', titles.join(' · ')));
+        st.rows.forEach(function (r) {
+          var row = el('div', 'row' + (PICKS.test(r.s + ' ' + r.t) ? ' pick' : ''));
+          row.append(el('span', 't', clock(r.at)));
+          var p = el('span', 'p'); p.append(el('b', null, r.s)); p.append(document.createTextNode(': ' + r.t + (r.y ? ' (' + r.y + ')' : '') + (r.cont ? ' (cont.)' : '')));
+          row.append(p); box.append(row);
+        });
+        var a = el('a', 'tune screen-only', 'Tune in →'); a.href = '../#' + st.id; box.append(a);
+        list.append(box);
+      });
+      if (night.date === '2026-12-31') {
+        var m = el('div', 'midnight'); m.append(el('b', null, '12:00 Midnight · Every Station'));
+        m.append(el('span', null, 'The countdown, three bells and “Auld Lang Syne.” Happy New Year!'));
+        list.append(m);
+      }
+      wrap.append(list);
+      return wrap;
+    }
+    var blocks = d.nights.map(render);
+    function show(date) {
+      blocks.forEach(function (b) { b.hidden = b.dataset.date !== date; });
+      [].forEach.call(daysBox.children, function (btn) { btn.setAttribute('aria-pressed', String(btn.dataset.date === date)); });
+    }
+    d.nights.forEach(function (n, i) {
+      var b = el('button', null, dayName(n.date, { month: 'short', day: 'numeric' })); b.type = 'button'; b.dataset.date = n.date;
+      b.addEventListener('click', function () { show(n.date); try { history.replaceState(null, '', '#' + n.date); } catch (e) { /* ignore */ } });
+      daysBox.append(b);
+      nightsBox.append(blocks[i]);
+    });
+    if (print) {                                   // the PDF: the key nights, each on its own page
+      var firstKey = true;
+      blocks.forEach(function (b) {
+        b.hidden = KEY.indexOf(b.dataset.date) < 0;
+        if (!b.hidden) { b.style.breakBefore = firstKey ? 'auto' : 'page'; firstKey = false; }
+      });
+    } else {
+      var now = new Date(), today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      var want = location.hash.slice(1);
+      var pick = d.nights.some(function (n) { return n.date === want; }) ? want : d.nights.some(function (n) { return n.date === today; }) ? today : (today > d.nights[d.nights.length - 1].date ? d.nights[d.nights.length - 1].date : d.nights[0].date);
+      show(pick);
+    }
+    document.documentElement.dataset.ready = '1';
+    if (/[?&]print=dialog\b/.test(location.search)) setTimeout(function () { window.print(); }, 600);
+  }).catch(function () { $('#nights').replaceChildren(el('p', 'note', 'The listings could not be loaded. Tune in at yesterdial.com.')); });
+})();
+</script>
+</body>
+</html>
