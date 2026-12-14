@@ -84,11 +84,18 @@ over the start of a special is cut off, like a real station going to a scheduled
 |---|---|---|
 | Friday the 13th Fright Night | every Friday the 13th, all day | Chiller Hour |
 | Halloween Week of Horrors | Oct 25–31 | Chiller Hour, Mystery Theater |
-| Christmas on the Radio | Dec 20–26 | Laugh Parade, Sitcom Row, Radio Playhouse, Mystery Theater, Western Trail |
+| Christmas on the Radio | Dec 14–26 | Laugh Parade, Sitcom Row, Radio Playhouse, Mystery Theater, Western Trail |
+| Christmas Music Hall · Ghost Stories for Christmas · A Merry Crime Beat · Christmas on the Home Front | Dec 14–26 | Showtime Variety · Chiller Hour · Crime Beat · The Home Front |
+| A Sherlock Holmes Christmas | Dec 14–26 | Baker Street Radio |
+| Christmas Bedtime Stories (*’Twas the Night Before Christmas*, *A Christmas Carol*, short Christmas stories) | Dec 14–26 | Bedtime Stories |
+| *The Cinnamon Bear* (1937), the whole 26-chapter serial in order, 2–3 chapters a night | Dec 14–25, 6 pm | Bedtime Stories |
+| Christmas Eve Radio Theater (*A Christmas Carol* with Welles and Barrymore, *It’s a Wonderful Life*, *Miracle on 34th Street*…) | Dec 24–25 | Radio Playhouse |
+| The Shadow’s Christmas Eve | Dec 24, 8 pm | The Shadow Knows |
+| The Year in Review | Dec 27–Jan 1 | The Home Front |
+| New Year’s Eve Dance Party · New Year’s on the Radio · New Year’s Eve Mysteries | Dec 31–Jan 1 | Showtime Variety · Laugh Parade, Sitcom Row · Mystery Theater |
+| The Shadow: *The Man Who Murdered Time* | Dec 31, 11 pm | The Shadow Knows |
 | Fourth of July Celebration | Jul 1–4 | The Home Front |
 | Veterans Day Salute | Nov 9–11 | The Home Front |
-| A Sherlock Holmes Christmas | Dec 20–26 | Baker Street Radio |
-| Christmas Bedtime Stories (*’Twas the Night Before Christmas*, then *A Christmas Carol* in five staves) | Dec 20–26 | Bedtime Stories |
 | Baker Street Book Club: *The Hound of the Baskervilles*, a complete reading from chapter 1 | Fridays 8 pm–2 am | Baker Street Radio |
 | CBS Radio Mystery Theater: the Creaking Door Hour (every night at eleven) | nightly 11 pm–midnight | Mystery Theater |
 | Friday the 13th: The Shadow Knows; The Shadow’s Halloween | Fri 13th all day; Oct 25–31 | The Shadow Knows |
@@ -98,7 +105,14 @@ over the start of a special is cut off, like a real station going to a scheduled
 | Saturday Night Roundup (Gunsmoke) | Saturdays 7–10 pm | Western Trail |
 | Saturday Morning Serials | Saturdays 9 am–noon | Adventure Hour |
 
-Themed ones (holidays, Halloween) pick episodes whose titles match a keyword filter.
+Themed ones (holidays, Halloween) pick episodes whose titles match a keyword filter; the Christmas and New Year specials also hand-pick
+recordings from the Internet Archive's *500 OTR Christmas Shows* and *Christmas Mysteries* collections. A range can wrap the year
+(`from: '12-31', to: '01-01'`), take a nightly slot (`daily: { from: '18:00', to: '19:00' }`), play once (`once: true`) or be a
+serial spread over its nights in order (`serial: true`).
+
+**The midnight moment.** At midnight on New Year's Eve (each listener's own clock) `docs/newyear.js` dims every station for a
+ten-second countdown, three bells and a music-box *Auld Lang Syne* (synthesized, no recording), then brings the programme back.
+With the radio off it is visual only. Try it any time with `?midnight=test` on the address.
 
 ## Editing stations and specials
 

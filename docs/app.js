@@ -35,7 +35,7 @@ const state = {
   loaded: null,            // { ch, idx } what the <audio> element holds
   tuned: null,             // station index with a clear signal
   errors: 0,
-  specials: [], specialsByCh: {}, lean: false,
+  specials: [], specialsByCh: {}, lean: false, duck: 1,         // duck: programme volume multiplier (the New Year's midnight moment lowers it)
   sleepAt: 0, sleepMin: 0, deepLink: null,
 };
 
@@ -57,9 +57,11 @@ function el(tag, cls, text) {
 const DAY = 864e5;
 const hm = (d, hhmm) => { const [h, m] = hhmm.split(':').map(Number); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime(); };
 
-// [start, end) windows of a rule near `t`: from yesterday to well into the future
-function windowsFor(rule, t) {
-  const out = [], now = new Date(t);
+// [start, end) windows of a special near `t`: from yesterday to well into the future.
+// A window may carry its own episode list (`w.eps`): a serial plays the next few chapters each night.
+const md = (y, mmdd, dd = 0) => { const [m, d] = mmdd.split('-').map(Number); return new Date(y, m - 1, d + dd); };
+function windowsFor(sp, t) {
+  const rule = sp.rule || sp, out = [], now = new Date(t);
   if (rule.type === 'weekly') {
     for (let k = -1; k <= 14; k++) {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k);
@@ -68,8 +70,22 @@ function windowsFor(rule, t) {
       out.push([s, e]);
     }
   } else if (rule.type === 'range') {
-    const [m1, d1] = rule.from.split('-').map(Number), [m2, d2] = rule.to.split('-').map(Number);
-    for (let y = now.getFullYear() - 1; y <= now.getFullYear() + 1; y++) out.push([new Date(y, m1 - 1, d1).getTime(), new Date(y, m2 - 1, d2 + 1).getTime()]);
+    // whole days, inclusive; `to` earlier in the year than `from` wraps into the next year (Dec 31 – Jan 1).
+    // With `daily: { from, to }` the special airs only in that slot on each day of the range.
+    for (let y = now.getFullYear() - 1; y <= now.getFullYear() + 1; y++) {
+      const a = md(y, rule.from), wrap = rule.to < rule.from, b = md(y + (wrap ? 1 : 0), rule.to, 1);
+      if (!rule.daily) { out.push([a.getTime(), b.getTime()]); continue; }
+      for (let k = 0, d = a; d < b; k++, d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + k + 1)) {
+        const s = hm(d, rule.daily.from); let e = hm(d, rule.daily.to); if (e <= s) e += DAY;
+        const w = [s, e];
+        if (sp.nights) {                                   // serial: tonight's chapters, then the window closes
+          const n = sp.nights[Math.min(k, sp.nights.length - 1)];
+          w.eps = sp.episodes.slice(n[0], n[0] + n[1]);
+          w[1] = Math.min(e, s + w.eps.reduce((x, ep) => x + ep.d, 0) * 1000);
+        } else if (sp.once) w[1] = Math.min(e, s + sp.total * 1000);
+        out.push(w);
+      }
+    }
   } else if (rule.type === 'friday13') {
     for (let k = -1; k <= 20; k++) {
       const d = new Date(now.getFullYear(), now.getMonth() + k, 13);
@@ -80,14 +96,14 @@ function windowsFor(rule, t) {
 }
 function specialAt(i, t) {
   for (const s of state.specialsByCh[i] || []) {
-    const w = windowsFor(s.rule, t).find((w) => t >= w[0] && t < w[1]);
+    const w = windowsFor(s, t).find((w) => t >= w[0] && t < w[1]);
     if (w) return { s, w };
   }
   return null;
 }
 function nextSpecialStart(i, t) {
   let best = Infinity;
-  for (const s of state.specialsByCh[i] || []) for (const w of windowsFor(s.rule, t)) if (w[0] > t && w[0] < best) best = w[0];
+  for (const s of state.specialsByCh[i] || []) for (const w of windowsFor(s, t)) if (w[0] > t && w[0] < best) best = w[0];
   return best;
 }
 
@@ -95,14 +111,14 @@ function scheduleAt(i, t) {
   const ch = state.channels[i];
   const sp = specialAt(i, t);
   if (sp) {
-    const { s, w } = sp;
-    const pos = ((t - w[0]) / 1000) % s.total;
+    const { s, w } = sp, list = w.eps || s.episodes, total = list.reduce((n, e) => n + e.d, 0);
+    const pos = ((t - w[0]) / 1000) % total;
     let acc = 0;
-    for (let k = 0; k < s.episodes.length; k++) {
-      const e = s.episodes[k];
+    for (let k = 0; k < list.length; k++) {
+      const e = list[k];
       if (pos < acc + e.d) {
         const off = pos - acc, start = t - off * 1000;
-        return { idx: k, ep: e, offset: off, start, end: Math.min(start + e.d * 1000, w[1]), special: s };
+        return { idx: k, ep: e, offset: off, start, end: Math.min(start + e.d * 1000, w[1], nextSpecialStart(i, t)), special: s, list };
       }
       acc += e.d;
     }
@@ -349,7 +365,7 @@ function startChannel(i, skip = 0) {
   let np = nowPlaying(i);
   const remaining = (np.end - Date.now()) / 1000;
   const ch = state.channels[i];
-  const list = np.special ? np.special.episodes : ch.episodes;
+  const list = np.list || ch.episodes;
   if (skip) np = { ...np, idx: (np.idx + skip) % list.length, ep: list[(np.idx + skip) % list.length], offset: 0 };
   else if (remaining < 6) np = { ...scheduleAt(i, np.end + 200) };
   state.loaded = { ch: i, idx: np.idx, special: np.special ? np.special.id : null };
@@ -719,13 +735,17 @@ function whenText(w, active) {
 function upcomingSpecials(now) {
   const groups = new Map();
   for (const s of state.specials) {
-    const w = windowsFor(s.rule, now).filter((w) => w[1] > now).sort((x, y) => x[0] - y[0])[0];
+    const w = windowsFor(s, now).filter((w) => w[1] > now).sort((x, y) => x[0] - y[0])[0];
     if (!w) continue;
     const key = s.title + '|' + w[0];
     if (!groups.has(key)) groups.set(key, { title: s.title, blurb: s.blurb, w, active: w[0] <= now, ch: [] });
     groups.get(key).ch.push(state.channels.findIndex((c) => c.id === s.channel));
   }
-  return [...groups.values()].sort((a, b) => (b.active - a.active) || (a.w[0] - b.w[0])).slice(0, 6);
+  const all = [...groups.values()].sort((a, b) => a.w[0] - b.w[0]);
+  // what's on, then what's coming: today's first, then dated events (Christmas Eve...) ahead of the weekly regulars
+  const soon = (g) => (g.w[0] - now < DAY ? 0 : 1), weekly = (g) => (state.specials.find((s) => s.title === g.title).rule.type === 'weekly' ? 1 : 0);
+  const next = all.filter((g) => !g.active).sort((a, b) => soon(a) - soon(b) || weekly(a) - weekly(b) || a.w[0] - b.w[0]);
+  return [...all.filter((g) => g.active).slice(0, 6), ...next.slice(0, 4)];
 }
 function renderSpecials() {
   const box = $('#guideSpecials');
@@ -961,7 +981,7 @@ function frame(t) {
 
   const fade = state.sleepAt ? clamp((state.sleepAt - Date.now()) / 45000, 0, 1) : 1;   // slow fade-out before the timer ends
   const master = Math.pow(state.vol, 1.6) * state.warm * fade;
-  player.volume = clamp(master * sig, 0, 1);
+  player.volume = clamp(master * sig * state.duck, 0, 1);
   if (ctx) {
     // Static while tuning is unchanged. Once a station is locked the receiver settles ("lock" eases to 1): the crackle
     // goes away entirely and the hiss drops to a faint whisper. Tuning away brings it straight back.
